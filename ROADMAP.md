@@ -2,13 +2,83 @@
 
 **2026-12-23 · Product direction, not a delivery schedule**
 
-The [end-to-end scan reliability design](docs/superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md) is approved. Everything after that milestone is proposed, not committed. Each follow-up needs its own scope and acceptance criteria before implementation. The order reflects dependencies and user impact, not release dates.
+The [end-to-end scan reliability design](docs/superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md) is approved. Everything outside that milestone is proposed, not committed. Each follow-up needs its own scope and acceptance criteria before implementation. The order reflects dependencies and user impact, not release dates. Suggested sequence: C1 and F1 now, F2 alongside the matching work, then F3. F-numbers and R-numbers are labels, not a combined priority order.
 
 ## Current milestone — Make a scan trustworthy
 
 A user can scan multiple sides of one product, understand each warning and any unchecked text, and save exactly what they reviewed. The release is ready when the [36 acceptance criteria](docs/superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md#14-acceptance-criteria) and [device verification requirements](docs/superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md#15-verification-requirements) have been satisfied.
 
 These requirements **must not be deferred** to the roadmap: correct handling of the specified multilingual phrases, native matching without a network, visible missing-model limitations, bounded session memory, deduplicated pending downloads, non-destructive migration, minimal evidence retention, and consistent history and map verdicts.
+
+## Alongside the current milestone — Small changes that help the rewrite
+
+These are separate from the reliability design and are not part of its acceptance criteria.
+
+### C1. Remove dead weight and fix the profiler
+
+**Outcome:** A smaller codebase that builds on other machines and can measure its own performance.
+
+- Fix the OCR profiler. It looks up a `BuildConfig` class that the build does not generate, so it never logs, even in debug builds. Enable `buildConfig` and remove the reflection. R1 depends on these measurements. Keep captured text out of the logs.
+- Remove the boot reminder, its receiver, and the boot permission. It is described as daily but fires only when the phone restarts. **Check first that coursework grading no longer needs it.**
+- Remove the allergen alert notification channel, which nothing posts to.
+- Remove the unused Navigation and LiveData dependencies, `shouldEmitAlert` and its tests, the two example tests, unused strings, the two unused logo drawables, and unused DAO and ViewModel methods.
+- Move the hardcoded JDK path out of the committed `gradle.properties` into user-level Gradle configuration.
+- Update the [README](README.md) and [technical report](REPORT.md) where they describe removed behavior.
+
+**Exit evidence:** The debug build succeeds on a machine without that JDK path, the remaining tests pass, and the profiler logs a summary on a device.
+
+### F1. Your own aliases for built-in allergens
+
+**Outcome:** A user can add a term such as “lait” to Milk. The matcher already combines aliases for every allergen; only the dialog limits them to custom ones.
+
+- Show the built-in synonyms and the user's aliases together, and let the user add and remove only their own.
+- Treat an alias like any other exact custom alias in the reliability design.
+
+**Exit evidence:** An alias added to a built-in allergen raises its warning, survives an app restart, and can be removed.
+
+### F2. Scan a photo or screenshot
+
+**Outcome:** A user can pick an image, or share one into the app, and check the text in it, such as an online menu or product page.
+
+- Use the same detection evidence, Review screen, and completeness rules as a camera scan. Do not keep a copy of the image.
+- Build it with the new matching engine so R1 has repeatable image inputs.
+
+**Exit evidence:** The same image produces the same findings on repeated runs, an image without readable text never reads as a clean negative, and no image is stored.
+
+## Next features
+
+### F3. Allergy card for restaurants
+
+**Outcome:** An offline, full-screen card states the user's allergies in the local language, for when there is no label to scan.
+
+- Use fixed, human-checked phrases. Never machine-translate the card, and do not offer a language without reviewed wording.
+- Decide how custom allergens appear, since they have no reviewed translation.
+
+**Exit evidence:** Each offered language has wording checked by a fluent reader and displays in airplane mode.
+
+### F4. Vibrate on detection
+
+**Outcome:** A user can turn a package without watching the screen.
+
+- Give one distinct buzz for each new strong match in a session. Do not repeat it on every frame, and let the user turn it off.
+
+**Exit evidence:** A device check shows one buzz per new allergen and none when the setting is off. The absence of a buzz must not be presented as a clear result.
+
+### F5. Teach it from Review
+
+**Outcome:** A user taps a missed word and assigns it to an allergen. Depends on the Review screen and F1.
+
+- Only add terms. Do not offer “stop warning me”, which could hide a real allergen later.
+
+**Exit evidence:** The added term is matched in the next scan and can be removed.
+
+### F6. Family profiles
+
+**Outcome:** One scan shows who each warning affects. Start after the reliability milestone, because it changes the database and session rules.
+
+- Define how existing allergens and history migrate, and how the active profiles are chosen for a session.
+
+**Exit evidence:** Migration preserves existing data, and each finding names the affected people without hiding any warning.
 
 ## Next — Measure reliability and close coverage gaps
 
