@@ -2,7 +2,7 @@
 
 **2026-12-23 · Product direction, not a delivery schedule**
 
-The [end-to-end scan reliability design](superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md) is approved. Everything outside that milestone is proposed, not committed. Each follow-up needs its own scope and acceptance criteria before implementation. The order reflects dependencies and user impact, not release dates. Suggested sequence: C1 and F1 now, F2 alongside the matching work, then F3. F-numbers and R-numbers are labels, not a combined priority order.
+The [end-to-end scan reliability design](superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md) is approved. Everything outside that milestone is proposed, not committed. Each follow-up needs its own scope and acceptance criteria before implementation. The order reflects dependencies and user impact, not release dates. Suggested sequence: C1 and F1 now, F2 alongside the matching work, then U1, then F3. The letters and numbers are labels, not a combined priority order.
 
 ## Current milestone — Make a scan trustworthy
 
@@ -44,6 +44,22 @@ These are separate from the reliability design and are not part of its acceptanc
 - Build it with the new matching engine so R1 has repeatable image inputs.
 
 **Exit evidence:** The same image produces the same findings on repeated runs, an image without readable text never reads as a clean negative, and no image is stored.
+
+## After those — Redesign the interface
+
+This comes after the items above, so the Review screen, the warning states, and the new alias and photo entry points exist before they are styled.
+
+### U1. UI redesign
+
+**Outcome:** The screens look consistent, and starting a scan, managing allergies, and checking history take less effort.
+
+- Start by listing the specific usability problems, then agree mockups before building.
+- Cover home, manage allergies, history, map, and settings, plus shared colors, typography, spacing, and icons. Restyle the scan and Review screens without changing the behavior, warning states, or wording set by the reliability design.
+- Keep XML and ViewBinding. Moving to Jetpack Compose needs a separate decision.
+- Never rely on color alone. Support large text, screen readers, and the dark theme.
+- Later features (F3–F6) use the new styles.
+
+**Exit evidence:** Approved mockups, device screenshots in light and dark themes, large-text and TalkBack checks, and the current milestone's acceptance criteria still passing.
 
 ## Next features
 
@@ -131,7 +147,6 @@ These are separate from the reliability design and are not part of its acceptanc
 | Barcode and external product lookup | Demonstrate value beyond OCR. Specify source, freshness, regional formulation differences, offline fallback, and how to show conflicting package information without overriding the visible label. |
 | AI-assisted ingredient interpretation | Identify misses that reviewed dictionaries and phrase rules cannot address. Compare against R1, including unsupported inferences. Prefer on-device evaluation; cloud processing requires separate consent, privacy, and retention decisions. Never silently send scans to a service. |
 | Recognition from photos without readable text | Establish a useful purpose that does not imply knowledge of hidden ingredients or absence of allergens. Keep visual guesses separate from label evidence. |
-| Profile, history, settings, or map redesign beyond scan reliability | Identify a specific usability problem and validate the proposed interaction. Do not postpone the warning and status changes required by the first specification. |
 | Optional backup or device transfer | Establish demand and specify opt-in, data selection, deletion, and restore behavior. Keep evidence and location excluded from automatic cloud backup under the current design. |
 
 ## Product boundaries
