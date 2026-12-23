@@ -2,7 +2,7 @@
 
 **Status:** Approved design, v1.0 (draft v0.1 approved on 2026-12-23)  
 **Scope:** Camera scanning, allergen detection, multilingual processing, visual feedback, scan sessions, and history persistence.  
-**Related:** [Roadmap for work outside this specification](../../../ROADMAP.md)
+**Related:** [Roadmap for work outside this specification](../../ROADMAP.md)
 
 ## 1. Purpose
 

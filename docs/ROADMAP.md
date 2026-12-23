@@ -2,11 +2,11 @@
 
 **2026-12-23 · Product direction, not a delivery schedule**
 
-The [end-to-end scan reliability design](docs/superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md) is approved. Everything outside that milestone is proposed, not committed. Each follow-up needs its own scope and acceptance criteria before implementation. The order reflects dependencies and user impact, not release dates. Suggested sequence: C1 and F1 now, F2 alongside the matching work, then F3. F-numbers and R-numbers are labels, not a combined priority order.
+The [end-to-end scan reliability design](superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md) is approved. Everything outside that milestone is proposed, not committed. Each follow-up needs its own scope and acceptance criteria before implementation. The order reflects dependencies and user impact, not release dates. Suggested sequence: C1 and F1 now, F2 alongside the matching work, then F3. F-numbers and R-numbers are labels, not a combined priority order.
 
 ## Current milestone — Make a scan trustworthy
 
-A user can scan multiple sides of one product, understand each warning and any unchecked text, and save exactly what they reviewed. The release is ready when the [36 acceptance criteria](docs/superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md#14-acceptance-criteria) and [device verification requirements](docs/superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md#15-verification-requirements) have been satisfied.
+A user can scan multiple sides of one product, understand each warning and any unchecked text, and save exactly what they reviewed. The release is ready when the [36 acceptance criteria](superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md#14-acceptance-criteria) and [device verification requirements](superpowers/specs/2026-12-23-end-to-end-scan-reliability-design.md#15-verification-requirements) have been satisfied.
 
 These requirements **must not be deferred** to the roadmap: correct handling of the specified multilingual phrases, native matching without a network, visible missing-model limitations, bounded session memory, deduplicated pending downloads, non-destructive migration, minimal evidence retention, and consistent history and map verdicts.
 
@@ -23,7 +23,7 @@ These are separate from the reliability design and are not part of its acceptanc
 - Remove the allergen alert notification channel, which nothing posts to.
 - Remove the unused Navigation and LiveData dependencies, `shouldEmitAlert` and its tests, the two example tests, unused strings, the two unused logo drawables, and unused DAO and ViewModel methods.
 - Move the hardcoded JDK path out of the committed `gradle.properties` into user-level Gradle configuration.
-- Update the [README](README.md) and [technical report](REPORT.md) where they describe removed behavior.
+- Update the [README](../README.md) and [technical report](../REPORT.md) where they describe removed behavior.
 
 **Exit evidence:** The debug build succeeds on a machine without that JDK path, the remaining tests pass, and the profiler logs a summary on a device.
 
@@ -118,7 +118,7 @@ These are separate from the reliability design and are not part of its acceptanc
 
 **Outcome:** Expand beyond Latin, Chinese, Japanese, and Korean only where on-device recognition is demonstrably useful.
 
-- Prioritize one script at a time using observed demand and evaluation coverage. Candidates from the [technical report](REPORT.md#4-future-improvements) include Arabic, Devanagari, and Cyrillic; verify actual OCR engine support before promising any of them.
+- Prioritize one script at a time using observed demand and evaluation coverage. Candidates from the [technical report](../REPORT.md#4-future-improvements) include Arabic, Devanagari, and Cyrillic; verify actual OCR engine support before promising any of them.
 - Evaluate recognition quality, mixed-script segmentation, reading order, overlay alignment, model size, device compatibility, offline availability, and local terminology. Include right-to-left text where relevant.
 - Integrate verified capabilities into the readiness display from R3. Document unsupported combinations rather than offering a nonfunctional selector.
 
